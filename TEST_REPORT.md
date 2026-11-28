@@ -65,7 +65,7 @@
 - Windows、Safari、實體 iPad／iPhone、觸控多指手勢、所有第一人稱／光源／材質／底圖校正／GLB 組合未逐一實測，不標示 PASS。
 - 專案庫複製／刪除確認等原功能保留，未在此階段逐項自動化驗證。
 - 部分進階英文尚未本地化；新增管理頁英文切換未完整。PDF 為影像頁面，文字不可搜尋。
-- 使用者後續已要求 GitHub 部署；目前待 GitHub 網頁登入，尚未宣稱遠端發布成功。
+- GitHub Pages deployment has since succeeded; live verification is recorded below.
 
 ### 可重現性
 
@@ -73,3 +73,16 @@
 - 本機啟動靜態伺服器於 4188 後，`npm run test:home-core`。
 - `tooling/qa/` 保留示範、家具、預算、備份／匯出的 UI 操作腳本。
 - 執行紀錄存於本機 `.runtime/qa/`，圖片及範例 PDF 在 `output/`；這些測試產物不納入 Git。
+
+
+## GitHub Pages deployment verified: 2026-11-28
+
+Published URL: https://jaz023.github.io/HomeDesigner/
+
+Release commit: a2248bec1d51932894178535aa8a88df749b8356. Tree 737309359742e2de8d568218f87d1581e29311ea exactly matches local ceaf075. Actions run 46138224067 build and deploy succeeded: check, 184 test files / 1768 tests, build:pages passed. This result supersedes the earlier pending-login / pending-authorization notes above.
+
+All four QA scripts passed against the live HTTPS site: 2D/3D WebGL demo, 25.29 ping, reload persistence, furniture size 125x45x180 cm / NT$8000 and CSV, budget edit / NT$25000 actual / overspend warning and CSV, JSON roundtrip / 2D PNG / 3D PNG / PDF downloads. No pageerror. Live smoke: homepage HTTP 200, 16 GLB/WebP resources loaded from this origin, 390px viewport had no horizontal overflow, no failed requests or offsite HTTP requests. Deep-link refresh returns HTTP404 and logs that network status before SPA restores the project successfully; this is the documented Pages fallback limitation.
+
+Every device/browser has its own local project database. Transfer with JSON export/import; there is no automatic cross-device sync. Physical iOS and Windows remain untested. Full Web checks run 46138189406: build and two benchmarks passed; 18 browser shards are still in progress, not marked PASS. Actions emitted Node20 runtime deprecation warnings but ran successfully on Node24.
+
+Publication: https://github.com/jaz023/HomeDesigner/actions/runs/46138224067 . Runtime evidence is retained in ignored output/deployed.

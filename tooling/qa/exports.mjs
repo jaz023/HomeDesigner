@@ -12,7 +12,7 @@ try {
     external = [];
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('request', (r) => {
-    if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== base) external.push(r.url());
+    if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(base).origin) external.push(r.url());
   });
   await p.addInitScript(() => localStorage.setItem('hasSeenWelcome', 'true'));
   await p.goto(base);

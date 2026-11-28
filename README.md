@@ -60,7 +60,7 @@ macOS／Windows 的現代瀏覽器可執行；iPad／iPhone 透過靜態網站�
 
 ## GitHub Pages
 
-見 [部署說明](docs/GITHUB_PAGES.md)。靜態輸出及手動 GitHub Actions 已準備。使用者後續已授權部署；最新狀態見部署說明，目前等待 GitHub 網頁登入。
+已發布至 **https://jaz023.github.io/HomeDesigner/**。公開網站實測結果與部署方式見 [部署說明](docs/GITHUB_PAGES.md)。
 
 ## 目前限制
 
@@ -74,3 +74,16 @@ macOS／Windows 的現代瀏覽器可執行；iPad／iPhone 透過靜態網站�
 ## 授權與來源
 
 保留 [LICENSE](LICENSE)（MIT）、[MODEL_SOURCES.md](MODEL_SOURCES.md)、原模型／材質授權與第三方聲明。基準與 commit 見 [UPSTREAM.md](UPSTREAM.md)，套件授權見 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。上游 README 保留為 [README.upstream.md](README.upstream.md)。
+
+
+## GitHub Pages deployment verified: 2026-11-28
+
+Published URL: https://jaz023.github.io/HomeDesigner/
+
+Release commit: a2248bec1d51932894178535aa8a88df749b8356. Tree 737309359742e2de8d568218f87d1581e29311ea exactly matches local ceaf075. Actions run 46138224067 build and deploy succeeded: check, 184 test files / 1768 tests, build:pages passed. This result supersedes the earlier pending-login / pending-authorization notes above.
+
+All four QA scripts passed against the live HTTPS site: 2D/3D WebGL demo, 25.29 ping, reload persistence, furniture size 125x45x180 cm / NT$8000 and CSV, budget edit / NT$25000 actual / overspend warning and CSV, JSON roundtrip / 2D PNG / 3D PNG / PDF downloads. No pageerror. Live smoke: homepage HTTP 200, 16 GLB/WebP resources loaded from this origin, 390px viewport had no horizontal overflow, no failed requests or offsite HTTP requests. Deep-link refresh returns HTTP404 and logs that network status before SPA restores the project successfully; this is the documented Pages fallback limitation.
+
+Every device/browser has its own local project database. Transfer with JSON export/import; there is no automatic cross-device sync. Physical iOS and Windows remain untested. Full Web checks run 46138189406: build and two benchmarks passed; 18 browser shards are still in progress, not marked PASS. Actions emitted Node20 runtime deprecation warnings but ran successfully on Node24.
+
+Publication: https://github.com/jaz023/HomeDesigner/actions/runs/46138224067 . Runtime evidence is retained in ignored output/deployed.
