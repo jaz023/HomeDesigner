@@ -1,0 +1,43 @@
+name: Home Designer - manual Pages deployment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: home-designer-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build:pages
+        env:
+          HOME_DESIGNER_BASE: /${{ github.event.repository.name }}
+          PUBLIC_ENABLE_ANALYTICS: 'false'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

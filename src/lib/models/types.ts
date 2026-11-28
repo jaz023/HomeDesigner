@@ -276,6 +276,8 @@ export interface InterchangeState {
 }
 
 export interface Project {
+  /** Home Designer V1: optional so unmodified upstream projects remain readable. */
+  homeDesigner?: import('$lib/home/data').HomeData;
   customModels?: CustomModelDef[];
   attachmentNames?: Record<string, string>;
   projectPackage?: ProjectPackageState;

@@ -1,0 +1,1050 @@
+{
+  "id": "hn5btp5k",
+  "name": "木日宅｜三房兩廳・約 25 坪",
+  "floors": [
+    {
+      "id": "71nkfaqd",
+      "name": "一樓",
+      "level": 0,
+      "walls": [
+        {
+          "id": "top",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "end": {
+            "x": 1000,
+            "y": 0
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "right",
+          "start": {
+            "x": 1000,
+            "y": 0
+          },
+          "end": {
+            "x": 1000,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bottom",
+          "start": {
+            "x": 1000,
+            "y": 900
+          },
+          "end": {
+            "x": 0,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "left",
+          "start": {
+            "x": 0,
+            "y": 900
+          },
+          "end": {
+            "x": 0,
+            "y": 0
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bed-divider-a",
+          "start": {
+            "x": 340,
+            "y": 0
+          },
+          "end": {
+            "x": 340,
+            "y": 330
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bed-divider-b",
+          "start": {
+            "x": 670,
+            "y": 0
+          },
+          "end": {
+            "x": 670,
+            "y": 330
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bed-south",
+          "start": {
+            "x": 0,
+            "y": 330
+          },
+          "end": {
+            "x": 1000,
+            "y": 330
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "living-east",
+          "start": {
+            "x": 500,
+            "y": 330
+          },
+          "end": {
+            "x": 500,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "kitchen-west",
+          "start": {
+            "x": 750,
+            "y": 330
+          },
+          "end": {
+            "x": 750,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bath-north",
+          "start": {
+            "x": 500,
+            "y": 650
+          },
+          "end": {
+            "x": 1000,
+            "y": 650
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "bath-divider",
+          "start": {
+            "x": 625,
+            "y": 650
+          },
+          "end": {
+            "x": 625,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "balcony-left",
+          "start": {
+            "x": 0,
+            "y": 900
+          },
+          "end": {
+            "x": 0,
+            "y": 1020
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "balcony-south",
+          "start": {
+            "x": 0,
+            "y": 1020
+          },
+          "end": {
+            "x": 500,
+            "y": 1020
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        },
+        {
+          "id": "balcony-right",
+          "start": {
+            "x": 500,
+            "y": 1020
+          },
+          "end": {
+            "x": 500,
+            "y": 900
+          },
+          "thickness": 12,
+          "height": 280,
+          "color": "#f7f5ee",
+          "interiorColor": "#fffef8"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "room-1-1795859559079",
+          "name": "主臥室",
+          "walls": [
+            "top",
+            "bed-divider-a",
+            "bed-south",
+            "left"
+          ],
+          "floorTexture": "light-oak",
+          "area": 11.22,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-2-1795859559079",
+          "name": "次臥室",
+          "walls": [
+            "top",
+            "bed-divider-b",
+            "bed-south",
+            "bed-divider-a"
+          ],
+          "floorTexture": "light-oak",
+          "area": 10.89,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-3-1795859559079",
+          "name": "書房／客房",
+          "walls": [
+            "top",
+            "right",
+            "bed-south",
+            "bed-divider-b"
+          ],
+          "floorTexture": "light-oak",
+          "area": 10.89,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-4-1795859559079",
+          "name": "廚房",
+          "walls": [
+            "right",
+            "bath-north",
+            "kitchen-west",
+            "bed-south"
+          ],
+          "floorTexture": "light-oak",
+          "area": 8,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-5-1795859559079",
+          "name": "玄關",
+          "walls": [
+            "right",
+            "bottom",
+            "kitchen-west",
+            "bath-north"
+          ],
+          "floorTexture": "light-oak",
+          "area": 6.25,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-6-1795859559079",
+          "name": "浴室二",
+          "walls": [
+            "bottom",
+            "bath-divider",
+            "bath-north",
+            "kitchen-west"
+          ],
+          "floorTexture": "ceramic-white",
+          "area": 3.13,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-7-1795859559079",
+          "name": "浴室一",
+          "walls": [
+            "bottom",
+            "living-east",
+            "bath-north",
+            "bath-divider"
+          ],
+          "floorTexture": "ceramic-white",
+          "area": 3.13,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-8-1795859559079",
+          "name": "客廳",
+          "walls": [
+            "bottom",
+            "left",
+            "bed-south",
+            "living-east"
+          ],
+          "floorTexture": "light-oak",
+          "area": 28.5,
+          "roomType": "indoor"
+        },
+        {
+          "id": "room-9-1795859559079",
+          "name": "陽台",
+          "walls": [
+            "bottom",
+            "balcony-right",
+            "balcony-south",
+            "balcony-left"
+          ],
+          "floorTexture": "light-oak",
+          "area": 6,
+          "roomType": "outdoor"
+        },
+        {
+          "id": "room-10-1795859559080",
+          "name": "餐廳",
+          "walls": [
+            "bed-south",
+            "kitchen-west",
+            "bath-north",
+            "living-east"
+          ],
+          "floorTexture": "light-oak",
+          "area": 8,
+          "roomType": "indoor"
+        }
+      ],
+      "doors": [
+        {
+          "id": "d-main",
+          "wallId": "bottom",
+          "position": 0.13,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-bed1",
+          "wallId": "bed-south",
+          "position": 0.2,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-bed2",
+          "wallId": "bed-south",
+          "position": 0.4,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-bed3",
+          "wallId": "bed-south",
+          "position": 0.85,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-living",
+          "wallId": "living-east",
+          "position": 0.28,
+          "type": "opening",
+          "width": 160,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-kitchen",
+          "wallId": "kitchen-west",
+          "position": 0.25,
+          "type": "sliding",
+          "width": 100,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-bath1",
+          "wallId": "bath-north",
+          "position": 0.13,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-bath2",
+          "wallId": "bath-north",
+          "position": 0.38,
+          "type": "single",
+          "width": 85,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-hall",
+          "wallId": "bath-north",
+          "position": 0.75,
+          "type": "opening",
+          "width": 100,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        },
+        {
+          "id": "d-balcony",
+          "wallId": "bottom",
+          "position": 0.72,
+          "type": "sliding",
+          "width": 180,
+          "height": 210,
+          "swingDirection": "right",
+          "flipSide": false
+        }
+      ],
+      "windows": [
+        {
+          "id": "w1",
+          "wallId": "top",
+          "position": 0.17,
+          "width": 130,
+          "height": 120,
+          "sillHeight": 90,
+          "type": "sliding"
+        },
+        {
+          "id": "w2",
+          "wallId": "top",
+          "position": 0.5,
+          "width": 130,
+          "height": 120,
+          "sillHeight": 90,
+          "type": "sliding"
+        },
+        {
+          "id": "w3",
+          "wallId": "top",
+          "position": 0.84,
+          "width": 130,
+          "height": 120,
+          "sillHeight": 90,
+          "type": "sliding"
+        },
+        {
+          "id": "w4",
+          "wallId": "left",
+          "position": 0.35,
+          "width": 180,
+          "height": 120,
+          "sillHeight": 90,
+          "type": "sliding"
+        },
+        {
+          "id": "w5",
+          "wallId": "right",
+          "position": 0.55,
+          "width": 100,
+          "height": 120,
+          "sillHeight": 90,
+          "type": "sliding"
+        }
+      ],
+      "furniture": [
+        {
+          "id": "sofa",
+          "catalogId": "sofa",
+          "position": {
+            "x": 160,
+            "y": 530
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "coffee",
+          "catalogId": "coffee_table",
+          "position": {
+            "x": 290,
+            "y": 530
+          },
+          "rotation": 90,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "tv",
+          "catalogId": "tv_stand",
+          "position": {
+            "x": 440,
+            "y": 530
+          },
+          "rotation": 90,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "bed1",
+          "catalogId": "bed_queen",
+          "position": {
+            "x": 160,
+            "y": 150
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "bed2",
+          "catalogId": "bed_twin",
+          "position": {
+            "x": 500,
+            "y": 140
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "bed3",
+          "catalogId": "bed_twin",
+          "position": {
+            "x": 840,
+            "y": 140
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "wardrobe1",
+          "catalogId": "wardrobe",
+          "position": {
+            "x": 80,
+            "y": 280
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "desk",
+          "catalogId": "desk",
+          "position": {
+            "x": 570,
+            "y": 270
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "dining",
+          "catalogId": "dining_table",
+          "position": {
+            "x": 620,
+            "y": 470
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "chair1",
+          "catalogId": "dining_chair",
+          "position": {
+            "x": 550,
+            "y": 470
+          },
+          "rotation": 90,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "chair2",
+          "catalogId": "dining_chair",
+          "position": {
+            "x": 690,
+            "y": 470
+          },
+          "rotation": 270,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "counter",
+          "catalogId": "counter",
+          "position": {
+            "x": 890,
+            "y": 390
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "sink",
+          "catalogId": "sink_k",
+          "position": {
+            "x": 800,
+            "y": 390
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "fridge",
+          "catalogId": "fridge",
+          "position": {
+            "x": 940,
+            "y": 580
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "toilet1",
+          "catalogId": "toilet",
+          "position": {
+            "x": 560,
+            "y": 730
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "toilet2",
+          "catalogId": "toilet",
+          "position": {
+            "x": 690,
+            "y": 730
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "shower1",
+          "catalogId": "shower",
+          "position": {
+            "x": 560,
+            "y": 850
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "shower2",
+          "catalogId": "shower",
+          "position": {
+            "x": 690,
+            "y": 850
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        },
+        {
+          "id": "plant",
+          "catalogId": "potted_plant",
+          "position": {
+            "x": 80,
+            "y": 970
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "color": "#d7c3a4",
+          "material": "wood"
+        }
+      ],
+      "stairs": [],
+      "columns": [],
+      "guides": [],
+      "measurements": [],
+      "annotations": [],
+      "textAnnotations": [],
+      "groups": []
+    }
+  ],
+  "activeFloorId": "71nkfaqd",
+  "createdAt": "2026-11-28T09:52:39.078Z",
+  "updatedAt": "2026-11-28T09:52:39.078Z",
+  "description": "可編輯的合成示範住宅。室內淨面積約 25 坪，陽台另計；非權狀坪數。",
+  "homeDesigner": {
+    "version": 1,
+    "totalBudget": 1500000,
+    "furniture": {
+      "sofa": {
+        "name": "沙發",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "客廳",
+        "room": "客廳",
+        "unitPrice": 18000,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "coffee": {
+        "name": "茶几",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "客廳",
+        "room": "客廳",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "tv": {
+        "name": "電視櫃",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "客廳",
+        "room": "客廳",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "bed1": {
+        "name": "雙人床",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "臥室",
+        "room": "主臥室",
+        "unitPrice": 15000,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "bed2": {
+        "name": "單人床",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "臥室",
+        "room": "次臥室",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "bed3": {
+        "name": "單人床",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "臥室",
+        "room": "書房／客房",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "wardrobe1": {
+        "name": "衣櫃",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "臥室",
+        "room": "主臥室",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "desk": {
+        "name": "書桌",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "書房",
+        "room": "次臥室",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "dining": {
+        "name": "餐桌",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "餐廳",
+        "room": "餐廳",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "chair1": {
+        "name": "餐椅",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "餐廳",
+        "room": "餐廳",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "chair2": {
+        "name": "餐椅",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "餐廳",
+        "room": "餐廳",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "counter": {
+        "name": "流理臺",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "廚房",
+        "room": "廚房",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "sink": {
+        "name": "廚房水槽",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "廚房",
+        "room": "廚房",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "fridge": {
+        "name": "冰箱",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "家電",
+        "room": "廚房",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "toilet1": {
+        "name": "馬桶",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "浴室",
+        "room": "浴室一",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "toilet2": {
+        "name": "馬桶",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "浴室",
+        "room": "浴室二",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "shower1": {
+        "name": "淋浴間",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "浴室",
+        "room": "浴室一",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "shower2": {
+        "name": "淋浴間",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "浴室",
+        "room": "浴室二",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      },
+      "plant": {
+        "name": "盆栽",
+        "brand": "自訂／未指定",
+        "model": "",
+        "category": "陽台",
+        "room": "陽台",
+        "unitPrice": 0,
+        "quantity": 1,
+        "url": "",
+        "note": "示範估價，非實際商品報價"
+      }
+    },
+    "budget": [
+      {
+        "id": "demo-floor",
+        "name": "淺木色地板工程",
+        "category": "地板工程",
+        "room": "全室",
+        "unitPrice": 2500,
+        "quantity": 83.59,
+        "actual": 0,
+        "vendor": "待詢價",
+        "url": "",
+        "note": "示範預估，每平方公尺單價"
+      }
+    ]
+  }
+}

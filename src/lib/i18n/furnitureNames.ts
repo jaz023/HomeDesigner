@@ -200,6 +200,7 @@ export const portugueseFurnitureNames: Readonly<Record<string, string>> = {
 export function furnitureName(id: string, language: Locale): string {
   const item = getCatalogItem(id);
   if (!item) return id;
+  if (language === 'zh-TW') return ({sofa:'沙發',loveseat:'雙人沙發',chair:'單椅',coffee_table:'茶几',tv_stand:'電視櫃',bookshelf:'書櫃',side_table:'邊桌',bed_queen:'雙人床',bed_twin:'單人床',nightstand:'床頭櫃',dresser:'抽屜櫃',wardrobe:'衣櫃',stove:'瓦斯爐',fridge:'冰箱',sink_k:'廚房水槽',counter:'流理臺',dishwasher:'洗碗機',oven:'烤箱',toilet:'馬桶',bathtub:'浴缸',shower:'淋浴間',sink_b:'洗手臺',washer_dryer:'洗脫烘衣機',desk:'書桌',office_chair:'辦公椅',dining_table:'餐桌',dining_chair:'餐椅',storage:'收納櫃',television:'電視',rug:'地毯',potted_plant:'盆栽',floor_lamp:'立燈',ceiling_light:'吸頂燈',imported_object:'自訂家具'} as Record<string,string>)[id] ?? item.name;
   return language === 'pt' ? portugueseFurnitureNames[id] ?? item.name : item.name;
 }
 

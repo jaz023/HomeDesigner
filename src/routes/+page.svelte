@@ -14,6 +14,7 @@
   import ProjectPackageDialog from '$lib/components/ProjectPackageDialog.svelte';
   import LibraryStorageNote from '$lib/components/LibraryStorageNote.svelte';
   import ProjectActionsMenu from '$lib/components/ProjectActionsMenu.svelte';
+  import { createHomeDemo } from '$lib/home/demo';
   import { houseTemplates } from '$lib/utils/houseTemplates';
 
   const openingLifetime = new AbortController();
@@ -86,7 +87,7 @@
   }
 
   function createFromTemplate(index: number) { return createProject(houseTemplates[index].create); }
-  function newProject() { return createProject(() => createDefaultProject('Untitled Project')); }
+  function newProject() { return createProject(() => createDefaultProject($t('library.untitled'))); }
 
   /** The last copy Duplicate made: named in a status line and outlined in the list. */
   let duplicatedId = $state<string | null>(null);
@@ -155,7 +156,7 @@
     if (diffHr < 24) return translate(language, 'library.hours', { count: diffHr });
     const diffDay = Math.floor(diffHr / 24);
     if (diffDay < 7) return translate(language, 'library.days', { count: diffDay });
-    return date.toLocaleDateString(language === 'pt' ? 'pt-BR' : 'en');
+    return date.toLocaleDateString(language === 'pt' ? 'pt-BR' : language === 'zh-TW' ? 'zh-TW' : 'en');
   }
 </script>
 
@@ -175,6 +176,8 @@
         <p class="text-sm text-white/50 mt-0.5">{loading ? $t('library.loading') : $t(projects.length === 1 ? 'library.countOne' : 'library.countMany', { count: projects.length })}</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        <button onclick={() => createProject(createHomeDemo)} class="px-4 py-2 rounded-lg bg-white text-gray-800">{$locale === 'zh-TW' ? '開啟示範住宅' : 'Open demo home'}</button>
+        <select aria-label="介面語言" value={$locale} onchange={(e) => locale.set(e.currentTarget.value as Locale)} class="rounded-lg p-2 bg-white text-gray-800"><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="pt">Português</option></select>
         <button
           onclick={() => showTemplateModal = true}
           class="px-4 py-2.5 bg-white/10 text-white rounded-lg hover:bg-white/20 font-medium text-sm transition-all flex items-center gap-2 border border-white/20"

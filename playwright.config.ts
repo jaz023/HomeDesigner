@@ -18,6 +18,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:4188',
+    storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:4188', localStorage: [{ name: 'o3d_locale', value: 'en' }] }] },
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

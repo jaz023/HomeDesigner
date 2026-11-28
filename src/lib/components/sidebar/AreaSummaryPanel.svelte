@@ -1,11 +1,13 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import { activeFloor, detectedRoomsStore } from '$lib/stores/project';
-  import { projectSettings, formatArea, formatLength } from '$lib/stores/settings';
+  import { projectSettings, formatArea as originalFormatArea, formatLength } from '$lib/stores/settings';
   import type { Room, Wall, RoomCategory } from '$lib/models/types';
   import { resolveRooms, resolveRoomGeometry } from '$lib/utils/roomDetection';
   import { roomHoles } from '$lib/utils/roomNesting';
   import { interiorRoomArea } from '$lib/utils/interiorArea';
+
+  function formatArea(m2: number, units: 'metric' | 'imperial') { return originalFormatArea(m2, units) + (units === 'metric' ? ` · ${(m2 * 0.3025).toFixed(2)} 坪` : ''); }
 
   // Auto subscriptions end when the summary dialog closes.
   let floor = $derived($activeFloor);

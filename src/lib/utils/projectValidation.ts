@@ -1,3 +1,4 @@
+import { validateHomeData } from '$lib/home/data';
 import type { Project, DetailKind } from '$lib/models/types';
 import { validateItemDetails, validateRetainedDetailState } from './itemDetails';
 import { refreshLegacyFurnitureCategories } from './legacyFurnitureCategories';
@@ -52,6 +53,7 @@ export function readProject(value: unknown): Project {
     if (error instanceof Error && error.message.startsWith('Invalid project:')) throw error;
     fail('document', 'could not be read');
   }
+  if (project!.homeDesigner !== undefined) validateHomeData(project!.homeDesigner);
   text(project!.id, 'id', true);
   defaults(project!, { name: 'Untitled Project' });
   text(project!.name, 'name'); strings(project!, ['description'], 'document');

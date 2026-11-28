@@ -1,4 +1,8 @@
 import adapter from '@sveltejs/adapter-node';
+import staticAdapter from '@sveltejs/adapter-static';
+const pagesBuild = process.env.HOME_DESIGNER_STATIC === 'true';
+const basePath = process.env.HOME_DESIGNER_BASE || '';
+if (basePath && (!basePath.startsWith('/') || basePath.endsWith('/') || !/^\/[A-Za-z0-9_/-]+$/.test(basePath))) throw new Error('Invalid HOME_DESIGNER_BASE');
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -20,6 +24,6 @@ export default defineConfig({
       },
     },
     renderLabAsset(), catalogAssets(), tailwindcss(),
-    sveltekit({ adapter: adapter(), alias: { $lib: 'src/lib' } }),
+    sveltekit({ adapter: pagesBuild ? staticAdapter({ pages: 'build-pages', assets: 'build-pages', fallback: '404.html' }) : adapter(), paths: { base: basePath as '' | `/${string}` }, alias: { $lib: 'src/lib' } }),
   ]
 });

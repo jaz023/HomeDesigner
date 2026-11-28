@@ -38,9 +38,9 @@ describe('locale preferences', () => {
     expect(get(locale)).toBe('pt');
     getItem.mockReturnValue('fr');
     initializeLocale();
-    expect(get(locale)).toBe('en');
+    expect(get(locale)).toBe('zh-TW');
     locale.set('fr' as Locale);
-    expect(get(locale)).toBe('en');
+    expect(get(locale)).toBe('zh-TW');
   });
   it('works in memory when storage access throws', () => {
     vi.stubGlobal('localStorage', { getItem() { throw new Error('denied'); }, setItem() { throw new Error('quota'); } });

@@ -195,7 +195,7 @@ function drawOpeningsOnCanvas(
  * Renders all walls/rooms/doors/furniture onto an offscreen canvas
  * so the export isn't limited to the current viewport.
  */
-export async function exportAsPNG(canvas: HTMLCanvasElement | null, project?: Project, visibility: PlanExportVisibility = currentPlanExportVisibility()) {
+export async function exportAsPNG(canvas: HTMLCanvasElement | null, project?: Project, visibility: PlanExportVisibility = currentPlanExportVisibility(), onBlob?: (blob: Blob) => void) {
   const name = project?.name || 'floorplan';
 
   if (project) {
@@ -324,7 +324,8 @@ export async function exportAsPNG(canvas: HTMLCanvasElement | null, project?: Pr
       ctx.textAlign = 'left';
       ctx.fillText(`${name} — ${floor.name}`, 20, 24);
 
-      download(await canvasPNG(offscreen), `${name}.png`);
+      const blob = await canvasPNG(offscreen);
+      if (onBlob) onBlob(blob); else download(blob, `${name}.png`);
       return true;
     }
   }

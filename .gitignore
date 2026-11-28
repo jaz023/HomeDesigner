@@ -29,3 +29,11 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Home Designer local tools and execution state
+build-pages/
+output/
+
+.tools/
+.runtime/
+.env

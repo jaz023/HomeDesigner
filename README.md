@@ -1,325 +1,76 @@
-# openplan3d
+# Home Designer V1.0
 
-**Free Open Source 2D/3D Floor Plan Editor**
+在 2D 設計住宅，在 3D 瀏覽同一份格局。繁體中文（台灣）、本機優先、免費核心功能，以 MIT 授權的 OpenPlan3D 二次開發；未重寫繪圖引擎。
 
-Design floor plans in an intuitive 2D editor, then instantly preview them in a fully navigable 3D view — all in your browser. No account required, no server dependency; your projects stay on your device.
+## 在這台 Mac 開啟
 
-**🌐 Try it live: [app.openplan3d.com](https://app.openplan3d.com/)**
+雙擊 `Start-HomeDesigner.command`。腳本檢查 Node.js 24、必要套件，建置純靜態網站、啟動本機伺服器並開啟瀏覽器與 VS Code。
 
-Maintainers: see [NEXT.md](NEXT.md) for the current backlog, verified baseline,
-iPhone release gates and Firebase cost constraints. The [capability reference](FEATURES.md)
-links implementation scope to regression coverage and records known limits.
+網址：**http://127.0.0.1:5173/**。首頁按「開啟示範住宅」，或建立自己的專案。
 
-**User guide:** [docs/user-guide.md](docs/user-guide.md) walks through every menu,
-tool, export and import as the hosted editor shows them. **For AI agents:** the
-[plan-authoring skill](docs/skills/openplan3d-plan-authoring/SKILL.md) describes both
-accepted file formats so an assistant can write or edit a plan you open with Import JSON.
+雙擊 `Stop-HomeDesigner.command` 停止本專案。它核對伺服器 instance、PID 與本機 HTTP 回應，透過自己的停止端點關閉服務，不使用 `killall`、`pkill` 或任意 PID kill。連接埠被占用時不停止別人的服務。
 
-<p align="center">
-  <img src="plan1_2d.jpg" alt="2D Floor Plan View" width="48%">
-  <img src="plan1_3d.jpg" alt="3D Floor Plan View" width="48%">
-</p>
-<p align="center">
-  <img src="plan4_2d.jpg" alt="Detailed 2D Plan" width="48%">
-  <img src="plan4_3d.jpg" alt="Detailed 3D View" width="48%">
-</p>
+Node.js 24 與 npm 已存於 `.tools`（本機工具不納入 Git）；VS Code 安裝於 `.tools/vscode/Visual Studio Code.app`，不需要管理員權限。
 
----
+## 操作流程
 
-## ✨ Features
+1. 在首頁新增、重新命名、複製住宅專案；刪除前會確認。最近修改的專案排在前面。
+2. 用左側「繪製牆壁」或 W 建立格局；新增門窗、家具、尺寸與房間名稱。
+3. 選取物件修改尺寸、旋轉與材質。原始核心保留網格／吸附、圖層、底圖匯入及比例校正、Undo／Redo、第一人稱與光源控制；新增全螢幕入口。
+4. 按上方「3D 預覽」瀏覽，按「2D 編輯」回到設計。資料只有一份，不需另建 3D 模型。
+5. 「家具清單」管理品牌、型號、分類、房間、尺寸、材質、數量、價格、商品網址及備註；自訂家具沿用既有模型。修改尺寸會同步至 2D／3D。
+6. 「裝潢預算」設定總預算與工程項目，家具預估支出自動連動；家具實際付款直接在預算表輸入。分類比例依預估金額，剩餘預算依實際支出，兩者分開標示。
+7. 上方「設計報告 PDF」在本機擷取 2D／3D，匯出面積、家具及預算報告。「匯出」選單保留原版 PNG、SVG、PDF、JSON 等功能。
 
-### 🏗️ Drawing Tools
-- **Walls** — Click-to-place with automatic snapping and angle constraints
-- **Doors & Windows** — Multiple styles (single, double, sliding, pocket, bi-fold, french doors; casement, bay, picture windows)
-- **Stairs** — Straight, L-shaped, and U-shaped with configurable dimensions
-- **Rooms** — Auto-detected from walls with customizable labels and colors
+## 本機資料與備份
 
-### 🛋️ Furniture Library
-- **Categorized catalog** for living room, bedroom, kitchen, bathroom, dining, office, outdoor, and more — see the [catalog source](src/lib/utils/furnitureCatalog.ts) for the current inventory
-- Drag-and-drop placement with rotation, resizing, and snapping
-- Full **3D models** rendered in the 3D view
+- 使用上游 IndexedDB，無需帳號。編輯器、家具及預算皆可自動／手動儲存。
+- **清除瀏覽器資料可能刪除專案**；請定期匯出 JSON。瀏覽器、使用者設定檔、網址 origin 與連接埠不同，資料庫亦不同。
+- JSON 備份含完整格局及 HomeDesigner 擴充資料；首頁可備份／還原整個專案庫。
+- 舊 OpenPlan3D 專案可直接讀取；`homeDesigner.version = 1` 為選用擴充。未知擴充版本、無效金額／網址及破損格局會拒絕匯入。
+- Analytics 預設關閉。靜態版沒有後端；上游的雲端分享、遠端掃描碼與本機 agent bridge 不屬於靜態版可用功能，改用 JSON／ZIP 本機交換。
+- 核心不需要付費 API。上游保留的選用 AI 設定不是免費核心功能，本次未輸入金鑰或呼叫。
 
-### 🏠 3D View
-- **Real-time 3D preview** — Toggle with `Tab`
-- **Walkthrough mode** — First-person navigation through your floor plan
-- **Material editor** — Apply textures to walls, floors, and ceilings (wood, tile, marble, carpet, concrete, brick, and more)
-- **Lighting** — Ambient and directional lighting with adjustable intensity
+## 尺寸與面積
 
-### 📐 Pro Tools
-- **Snap to grid** with configurable grid size
-- **Smart guides** and alignment helpers
-- **Multi-select** with box selection and alignment tools (align left, center, right, top, middle, bottom; distribute evenly)
-- **Layers** — Organize elements across multiple layers with visibility toggles
-- **Annotations** — Text labels with customizable font size and color
-- **Room presets** — Quickly apply standard room dimensions
-- **Undo/Redo** — Full history with grouped operations
-- **Version history** — Auto-saved snapshots you can restore
+內部長度保持 **cm**，輸入接受 **mm／cm／m**。面積為 **m²**；**坪 = m² × 0.3025**。
 
-### 📤 Export
-- **SVG** — Scalable vector graphics
-- **DXF** — AutoCAD-compatible format
-- **PDF** — Print-ready output with title block
-- **PNG** — High-resolution raster image
-- **JSON** — Project data for backup and transfer
-- **Project package ZIP** — Edited plans and supported attachments for exchange with the native companion; see the [format and limits](docs/project-package-v1.md)
-- **Interchange JSON** — For OpenKitchen3D, OpenLandscape3D, OpenCatio3D and the iPhone app: the family's prepared RoomPlan JSON, saved as `<Project-Name>-openplan3d.json` by **Download interchange JSON**; see the [handoff format](docs/handoff-format-v1.md)
-- **Open in OpenLandscape3D / OpenKitchen3D / OpenCatio3D** — Opens the other planner in a new tab with the whole plan in the link; nothing is uploaded. A plan too large for a link downloads the interchange JSON instead
+工具列顯示室內淨面積；面積摘要及設計報告區分淨面積、陽台／室外及全部繪製中心線面積。淨面積沿用上游牆體扣除算法，門洞亦保留牆體占地。**任何繪製面積都不是房屋權狀坪數。**
 
-### 📥 Import
-- **JSON** — Restore saved projects
-- **Apple RoomPlan** — Import room scans from iOS devices as a new project, or **Add to this plan** to stitch several scans into one floor plan
-- **Sibling planner files and handoffs** — OpenKitchen3D, OpenLandscape3D and OpenCatio3D exports open with **Import JSON**, and the **Open in OpenPlan3D** buttons of OpenLandscape3D, OpenCatio3D and the OpenKitchen3D iPhone app open here directly; their cabinets, plants and structures are kept for the trip back
-- **Project package ZIP** — Import edited native plans and supported attachments, with retained data governed by the [package contract](docs/project-package-v1.md)
-- **Clipboard images** — Paste reference images directly onto the canvas
+示範「木日宅」為合成可編輯資料：室內淨面積約 **83.59 m²／25.29 坪**、三房兩廳、雙衛浴、廚房及另計陽台。原始備份：`static/home-designer-demo.json`。
 
-### 🔗 Works with
-- **[OpenLandscape3D](https://openlandscape3d.com)** — gardens planned around the house footprint
-- **[OpenKitchen3D](https://openkitchen3d.com)** — kitchen and cabinet planning inside a room
-- **[OpenCatio3D](https://opencatio3d.com)** — catios designed against the house walls
+## 開發與其他平台
 
-Three free web planners from the same makers. They read and write the prepared RoomPlan JSON described in [docs/handoff-format-v1.md](docs/handoff-format-v1.md) (their own docs call it "OpenPlan3D JSON"), so a plan moves between the editors through the Export menu, a file, or the **Open in OpenPlan3D** action in OpenLandscape3D, OpenCatio3D and the OpenKitchen3D iPhone app.
+使用 Node.js 24 及 npm：
 
----
-
-## 📱 Companion iOS App
-
-Scan a room with your iPhone and get an editable floor plan in seconds. The OpenPlan3D iOS app uses LiDAR (with an AR fallback for non-LiDAR devices) to build walls, doors, and windows as you walk, calculates room areas automatically, and shows the result in 2D and 3D — then hands the plan off to the web editor with one tap (see [iOS capture handoff](#-ios-capture-handoff)).
-
-<p align="center">
-  <img src="ios_home.png" alt="iOS app — scan a room, get a floor plan" width="24%">
-  <img src="ios_editor.png" alt="iOS app — edit walls, doors, and windows" width="24%">
-  <img src="ios_plan.png" alt="iOS app — room areas calculated" width="24%">
-  <img src="ios_3d.png" alt="iOS app — 3D view of the scanned space" width="24%">
-</p>
-
----
-
-## 🚀 Getting Started
-
-The easiest way to try openplan3d is the hosted version at **[app.openplan3d.com](https://app.openplan3d.com/)** — no install needed.
-
-To run it locally, use Node.js 24 (see `.nvmrc`) and npm:
-
-```bash
-# Clone the repository
-git clone https://github.com/laanlabs/openPlan3D.git
-cd openPlan3D
-
-# Install dependencies
+```sh
 npm ci
-
-# Start the development server
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for fixture-based reports, focused checks
-and pull requests. Maintainers can use the [release checklist](docs/release-checklist.md).
-
-### Development Checks
-
-```bash
-npm test
+npm run dev -- --host 127.0.0.1
 npm run check
+npm test
 npm run build
-npx playwright install --with-deps chromium firefox webkit
-npm run test:browser
+npm run build:pages
+npm run start:local
+npm run stop:local
 ```
 
-GitHub Actions runs these checks for pull requests and pushes to `main`.
-The regression suite covers local storage failures, autosave status, room metadata
-and exports, and keyboard tools. Use `npm run test:watch` while working on a fix.
-Production-browser CI runs the same regression suite in Chromium, Firefox and
-WebKit, covering import/edit/undo/save/reload/export, damaged-file recovery,
-iPhone project packages, photos, catalog loading, 3D and cold/warm asset transfers.
-Each engine runs in a separate job against the same production build, on Node
-servers the job starts itself. The one every spec uses has analytics and cloud
-uploads disabled; a second one has production's settings, so one spec can check
-that the built server reads its environment. The final `check` job
-requires the build, every browser job and the rendering benchmark assertions to pass. Engine-specific failure
-screenshots/traces and HTML reports are retained for seven days; the shared build
-expires after one day. To run one engine, use
-`npm run test:browser -- --project=firefox` (or `chromium` / `webkit`).
-Firefox's Linux CI job uses a virtual display and software OpenGL for real 3D
-rendering (`xvfb-run -a npm run test:browser -- --project=firefox --headed`).
-Linux WebKit is engine coverage, not a substitute for shipping Safari or physical
-iPhone/iPad checks. Drawing, touch gestures and native share sheets still need
-separate interactive/device checks.
+macOS／Windows 的現代瀏覽器可執行；iPad／iPhone 透過靜態網站使用。localhost 僅限此 Mac，尚未對區域網路開放。跨平台原始碼已保留；實體 Windows／iOS 裝置未測試，不宣稱通過。
 
-Furnished-home benchmarks run in two Chromium profile jobs against that same build.
-`npm run benchmark:fixtures` generates three importable local projects;
-`npm run benchmark:viewer` measures desktop and DPR-2 phone viewports and writes
-JSON metrics to `benchmark-results`. CI retains these artifacts for three days.
-Timings on shared software-rendered runners are informational; allocation,
-resource-release and local-only request checks are enforced. See
-[the benchmark method and limits](docs/reviews/2026-09-07-rendering-benchmarks.md).
+瀏覽器核心回歸：先在 4188 啟動本機靜態伺服器，再 `npm run test:home-core`；本機測試使用已安裝 Chrome。`tooling/qa/` 保留家具、預算、匯出等 UI 驗證腳本。
 
-### Production Build
+## GitHub Pages
 
-```bash
-npm run build
-npm run preview
-```
+見 [部署說明](docs/GITHUB_PAGES.md)。靜態輸出及手動 GitHub Actions 已準備。使用者後續已授權部署；最新狀態見部署說明，目前等待 GitHub 網頁登入。
 
----
+## 目前限制
 
-## ⌨️ Keyboard Shortcuts
+- 主要原版介面已繁中化，進階工具仍有英文；新增家具／預算／報告以繁中為主，尚未完成所有英文切換。
+- 設計報告 PDF 以系統中文字型繪成影像，中文字可讀但不可搜尋／選取。
+- 示範格局為功能測試用合成住宅，門位、動線及家具配置仍可自行調整，非施工圖。
+- 上游模型外觀、GPU 效能及第一人稱操作依瀏覽器／硬體而異；本機已驗證 Chrome，實體 Safari／Windows／iPad／iPhone 尚未驗證。
+- GLB／GLTF 沿用原版匯入架構；本次未重新驗證所有格式組合，未下載或散布品牌模型。
+- 未執行全部上游瀏覽器／效能測試；實際結果與未測項目見 [TEST_REPORT.md](TEST_REPORT.md)。
 
-| Shortcut | Action |
-|---|---|
-| `V` | Select tool |
-| `W` | Wall tool |
-| `D` | Door tool |
-| `T` | Text / annotation tool |
-| `H` | Pan (hand) mode |
-| `R` | Rotate selected furniture |
-| `Tab` | Toggle 2D / 3D view |
-| `Delete` / `Backspace` | Delete selected element(s) |
-| `Escape` | Deselect / cancel |
-| `Ctrl+Z` | Undo |
-| `Ctrl+Shift+Z` / `Ctrl+Y` | Redo |
-| `Ctrl+S` | Save project |
+## 授權與來源
 
----
-
-## 🛠️ Tech Stack
-
-- **[SvelteKit](https://svelte.dev)** — Application framework
-- **[Three.js](https://threejs.org)** — 3D rendering engine
-- **[Tailwind CSS](https://tailwindcss.com)** — Styling
-- **[TypeScript](https://www.typescriptlang.org)** — Type safety
-- **[jsPDF](https://github.com/parallax/jsPDF)** — PDF generation
-- **[dxf-writer](https://github.com/nicholaschiasson/dxf-writer)** — DXF export
-- **[Firebase](https://firebase.google.com)** — Hosting, analytics and temporary iPhone handoffs; projects stay local
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create a branch** for your feature: `git checkout -b feature/my-feature`
-3. **Make your changes** and run `npm test`, `npm run check`, and `npm run build`
-4. **Submit a pull request** with a clear description of your changes
-
-Please keep PRs focused and include screenshots for UI changes.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-<p align="center">
-  <b>Built with ❤️ for architects, designers, and anyone who needs a floor plan.</b>
-</p>
-
----
-
-## 📱 iOS capture handoff
-
-The companion iOS app can share an edited plan or [Apple RoomPlan](https://developer.apple.com/augmented-reality/roomplan/) scan with the web editor. Local **Export Editable Plan (JSON)** requires no cloud upload.
-
-1. The updated iOS app posts JSON to `/api/handoffs`, which validates it and reserves quota before creating `inbox/{CODE}.json` in `openplan3d.firebasestorage.app`. The code excludes I, O, 0 and 1. Unchanged plans reuse a valid link. Older distributed builds still upload directly to Storage during migration.
-2. The app shows a QR code / link of the form:
-
-   ```
-   https://app.openplan3d.com/editor?import=CODE
-   ```
-
-3. When the editor opens with an `import` query param, it downloads the JSON straight from Firebase Storage (no SDK needed):
-
-   ```
-   https://firebasestorage.googleapis.com/v0/b/openplan3d.firebasestorage.app/o/inbox%2F{CODE}.json?alt=media
-   ```
-
-   and imports it as a new project. Prepared iPhone exports preserve their angles by default; raw captures retain their scan-cleanup defaults. On success the `import` param is replaced with the new project's `id` so a refresh won't re-import.
-
-[`storage.rules`](storage.rules) allows public reads of a capture by its code and no public writes, so every capture passes the endpoint's admission limits. The endpoint enforces 1 MiB per capture, 1,000 reservations / 250 MiB per UTC day, and 10 reservations per minute. See [configuration, costs and the cutover record](docs/handoff-quotas.md). These limits are not a cap on Firebase spending.
-
-### Local agent bridge (dev server)
-
-Running `npm run dev`, a local agent or script can read and edit the project open in your editor tab — live, one Undo
-step per edit — through an MCP endpoint at `http://localhost:5173/agent-bridge/mcp`. Loopback only, never in
-production builds; optional mirroring of every save to a folder. See [docs/agent-bridge.md](docs/agent-bridge.md).
-
-### Assistant shares
-
-`POST /api/assistant-shares` accepts a whole project package for the assistant
-skills, keeps only the plan and referenced attachments for seven days, and returns
-a share code and secret. `POST /mcp` is a read-only Model Context Protocol server
-whose tools take that pair. Disabled until `ASSISTANT_SHARES_ENABLED` is `"true"`;
-see [docs/assistant-shares.md](docs/assistant-shares.md).
-
-### One-time setup (project owner)
-
-1. **Enable Storage** for the `openplan3d` project in the [Firebase console](https://console.firebase.google.com/project/openplan3d/storage) if it isn't already.
-2. **Deploy the rules:**
-
-   ```bash
-   firebase deploy --only storage
-   ```
-
-3. **Auto-delete stale captures** — set a lifecycle rule that makes objects under the `inbox/` prefix eligible for deletion at age 1 day (prefix-scoped lifecycle uses `matchesPrefix`; deletion is asynchronous). Save this as `lifecycle.json`:
-
-   ```json
-   {
-     "rule": [
-       {
-         "action": { "type": "Delete" },
-         "condition": { "age": 1, "matchesPrefix": ["inbox/"] }
-       }
-     ]
-   }
-   ```
-
-   Then apply it with either:
-
-   ```bash
-   gcloud storage buckets update gs://openplan3d.firebasestorage.app --lifecycle-file=lifecycle.json
-   # or
-   gsutil lifecycle set lifecycle.json gs://openplan3d.firebasestorage.app
-   ```
-
-   Review the bucket's soft-delete, versioning, and retention settings as well.
-   Deleted objects can remain billable during soft-delete retention; a one-day
-   lifecycle does not guarantee one day of billed storage. Consider disabling
-   recovery only for a bucket dedicated to reproducible temporary transfers,
-   after confirming originals remain safely stored on-device. See the
-   [live configuration audit and cost plan](docs/reviews/2026-09-05-firebase-cost-audit.md)
-   and [Cloud Storage soft-delete guidance](https://docs.cloud.google.com/storage/docs/soft-delete).
-
-4. **CORS** — the editor downloads captures from the browser, so the bucket must allow
-   cross-origin GETs (without this the import fails with a CORS error in the console).
-   Save this as `cors.json`:
-
-   ```json
-   [
-     {
-       "origin": [
-         "https://app.openplan3d.com",
-         "https://openplan3d--openplan3d.us-east4.hosted.app",
-         "http://localhost:5173"
-       ],
-       "method": ["GET"],
-       "responseHeader": ["Content-Type"],
-       "maxAgeSeconds": 3600
-     }
-   ]
-   ```
-
-   Then apply it (changes take a minute or two to propagate):
-
-   ```bash
-   gcloud storage buckets update gs://openplan3d.firebasestorage.app --cors-file=cors.json
-   ```
-
-### Local render lab (experimental)
-
-A separate `/render-lab` page tests Blender-prepared GLB scenes with Three.js
-interactive rendering and progressive GPU path tracing. It reads local files
-without uploading them. See [developer setup and limitations](docs/render-lab.md).
+保留 [LICENSE](LICENSE)（MIT）、[MODEL_SOURCES.md](MODEL_SOURCES.md)、原模型／材質授權與第三方聲明。基準與 commit 見 [UPSTREAM.md](UPSTREAM.md)，套件授權見 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。上游 README 保留為 [README.upstream.md](README.upstream.md)。
